@@ -1,0 +1,57 @@
+{
+  "name": "tezhujjat",
+  "version": "1.0.0",
+  "description": "Tez Hujjat — Obyektivka, Rezyume, Ariza va Tarjimai hol yaratuvchi veb-platforma",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JavlonAbdumannopovv/tezhujjat.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/JavlonAbdumannopovv/tezhujjat/issues"
+  },
+  "homepage": "https://github.com/JavlonAbdumannopovv/tezhujjat#readme",
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "docx": "^9.16.2",
+    "file-saver": "^2.0.5",
+    "lucide-react": "^1.90.0",
+    "next": "^16.5.1",
+    "next-themes": "^0.4.6",
+    "pdfmake": "^0.3.16",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/file-saver": "^2.0.7",
+    "@types/node": "^26.6.12",
+    "@types/pdfmake": "^0.3.6",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^31.2.0",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
