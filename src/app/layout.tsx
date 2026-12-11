@@ -38,7 +38,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="uz" suppressHydrationWarning className={inter.variable}>
+    <html lang="uz" data-scroll-behavior="smooth" suppressHydrationWarning className={inter.variable}>
       <body className="flex min-h-screen flex-col">
         <ThemeProvider>
           <Header />

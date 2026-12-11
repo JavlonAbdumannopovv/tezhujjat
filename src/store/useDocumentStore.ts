@@ -9,6 +9,10 @@ import type {
   TarjimaiHolData,
 } from "@/types/documents";
 import { translitObject } from "@/lib/translit";
+import { getObyektivkaSample } from "@/lib/samples/obyektivkaSamples";
+import { getResumeSample } from "@/lib/samples/resumeSamples";
+import { getArizaSample } from "@/lib/samples/arizaSamples";
+import { getTarjimaiHolSample } from "@/lib/samples/tarjimaiHolSamples";
 
 export const initialProfile: SharedProfile = {
   fullName: "",
@@ -108,14 +112,52 @@ interface DocumentStore extends DocumentStateSnapshot {
   clearAll: () => void;
 }
 
+function createDefaultSampleState(): DocumentStateSnapshot {
+  const oby = getObyektivkaSample("uz-Latn");
+  const res = getResumeSample("uz-Latn");
+  const ari = getArizaSample("uz-Latn");
+  const th = getTarjimaiHolSample("uz-Latn");
+
+  return {
+    profile: {
+      ...initialProfile,
+      ...oby.profile,
+      ...res.profile,
+      currentJob: oby.profile.currentJob ?? "",
+      nationality: oby.profile.nationality ?? "",
+      birthDate: oby.profile.birthDate ?? "",
+      birthPlace: oby.profile.birthPlace ?? "",
+      address: oby.profile.address ?? "",
+    },
+    obyektivka: {
+      ...initialObyektivka,
+      ...oby.obyektivka,
+    },
+    resume: {
+      ...initialResume,
+      ...res.resume,
+    },
+    ariza: {
+      ...initialAriza,
+      ...ari.ariza,
+    },
+    tarjimaiHol: {
+      ...initialTarjimaiHol,
+      ...th.tarjimaiHol,
+    },
+  };
+}
+
+const defaultState = createDefaultSampleState();
+
 export const useDocumentStore = create<DocumentStore>()(
   persist(
     (set, get) => ({
-      profile: initialProfile,
-      obyektivka: initialObyektivka,
-      resume: initialResume,
-      ariza: initialAriza,
-      tarjimaiHol: initialTarjimaiHol,
+      profile: defaultState.profile,
+      obyektivka: defaultState.obyektivka,
+      resume: defaultState.resume,
+      ariza: defaultState.ariza,
+      tarjimaiHol: defaultState.tarjimaiHol,
       undoSnapshot: null,
 
       updateProfile: (patch) =>
@@ -225,7 +267,7 @@ export const useDocumentStore = create<DocumentStore>()(
         }),
     }),
     {
-      name: "tezhujjat-docs-v1",
+      name: "tezhujjat-docs-v2",
       partialize: (state) => ({
         profile: state.profile,
         obyektivka: state.obyektivka,
